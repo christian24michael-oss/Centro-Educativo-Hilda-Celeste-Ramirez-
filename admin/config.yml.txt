@@ -1,0 +1,36 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "img"
+public_folder: "img"
+
+collections:
+  - name: "configuracion"
+    label: "Panel de Edición General"
+    files:
+      - file: "content/inicio.json"
+        label: "Editar Portada y Textos"
+        name: "inicio"
+        fields:
+          - {label: "Título Principal", name: "titulo", widget: "string"}
+          - {label: "Imagen de Portada", name: "foto_portada", widget: "image"}
+          - {label: "Misión (Texto del PEC)", name: "mision", widget: "text"}
+          - {label: "Visión (Texto del PEC)", name: "vision", widget: "text"}
+          - {label: "Link de Video (YouTube)", name: "video_url", widget: "string"}
+  
+  - name: "galeria"
+    label: "Subir Fotos a Galería"
+    folder: "content/galeria"
+    create: true
+    fields:
+      - {label: "Título de la Foto", name: "title", widget: "string"}
+      - {label: "Subir Imagen", name: "image", widget: "image"}
+
+  - name: "enlaces"
+    label: "Enlaces a otras webs"
+    folder: "content/links"
+    create: true
+    fields:
+      - {label: "Nombre del Sitio", name: "nombre", widget: "string"}
+      - {label: "Dirección URL", name: "url", widget: "string"}
